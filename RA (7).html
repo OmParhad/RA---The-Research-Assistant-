@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RA – Research Assistant</title>
+<style>
+:root{--bg:#fafaf8;--card:#fff;--tx:#2b2b29;--mu:#8a8880;--bd:#ebeae5;--ac:#5b6b8c;--acs:#eff1f6;--ok:#6b8f71}
+@media(prefers-color-scheme:dark){:root{--bg:#171716;--card:#1e1e1d;--tx:#dddcd7;--mu:#8d8b84;--bd:#2c2c2a;--ac:#9aa8c7;--acs:#252932;--ok:#86a98c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;padding:14px 24px 0;border-bottom:1px solid var(--bd)}
+h1{font-size:16px;font-weight:500;margin:0 0 10px;letter-spacing:.5px}
+h1 small{font-weight:400;letter-spacing:0;color:var(--mu);font-size:12.5px;margin-left:8px}
+nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
+nav button{border:0;border-bottom:1.5px solid transparent;background:transparent;color:var(--mu);padding:8px 12px;cursor:pointer;font:inherit;border-radius:0;white-space:nowrap}
+nav button:hover{color:var(--tx)}
+nav button.on{color:var(--tx);border-bottom-color:var(--ac)}
+main{max-width:820px;margin:0 auto;padding:24px 20px 60px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:18px;margin-bottom:14px}
+h3{margin:0 0 10px;font-size:14px;font-weight:500}
+.btn{border:1px solid var(--bd);background:transparent;color:var(--mu);padding:6px 12px;border-radius:6px;cursor:pointer;font:inherit;font-size:13.5px;transition:border-color .15s,color .15s}
+.btn:hover{border-color:var(--ac);color:var(--tx)}
+.btn.p{background:var(--acs);color:var(--ac);border-color:transparent}
+.btn.p:hover{border-color:var(--ac)}
+.btn.s{padding:3px 9px;font-size:12.5px}.btn:disabled{opacity:.5}
+a.btn{text-decoration:none;display:inline-block}
+textarea,input,select{width:100%;background:transparent;color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:9px 10px;font:inherit;outline:none}
+textarea:focus,input:focus,select:focus{border-color:var(--ac)}
+select option{background:var(--card);color:var(--tx)}
+textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>input{flex:1;min-width:160px}
+.mu{color:var(--mu);font-size:13px}
+.th{display:flex;gap:10px;padding:11px 0;border-top:1px solid var(--bd)}.th:first-child{border-top:0}
+.th p{margin:0;white-space:pre-wrap;flex:1}
+.out{white-space:pre-wrap;background:var(--bg);border-radius:6px;padding:14px;margin-top:10px;font-size:14px}
+.bar{height:4px;background:var(--bd);border-radius:4px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--ac)}
+.done .bar i{background:var(--ok)}
+.hide{display:none}
+a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
+.tp{display:flex;gap:8px;align-items:center;padding:3px 0}.tp input{width:auto}.tp.d span{text-decoration:line-through;color:var(--mu)}
+.stat{display:flex;gap:10px;flex-wrap:wrap}.stat div{flex:1;min-width:110px;text-align:center}.stat b{font-size:22px;font-weight:500;display:block}
+input[type=checkbox]{accent-color:var(--ac)}
+.foot{max-width:820px;margin:0 auto;padding:18px 20px 28px;border-top:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;color:var(--mu);font-size:13px}
+.soc{display:flex;gap:14px}.soc a{color:var(--mu);display:inline-flex}.soc a:hover{color:var(--ac);text-decoration:none}.soc svg{width:17px;height:17px;fill:currentColor}
+.lf{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.foss{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd);border-radius:999px;padding:2px 11px 2px 9px;font-size:12px;color:var(--mu);text-decoration:none}
+.foss:hover{border-color:var(--ac);color:var(--ac);text-decoration:none}.foss b{font-weight:500;color:var(--ac)}.foss svg{width:13px;height:13px}
+</style></head><body>
+<header><h1>RA<small>Research Assistant</small></h1>
+<nav><button data-t="dump" class="on">Brain Dump</button><button data-t="papers">Papers</button><button data-t="subj">Subjects</button><button data-t="fc">Fact check</button><button data-t="exp">Experiments</button><button data-t="set">⚙</button></nav></header>
+<main>
+
+<section id="dump">
+ <div class="card"><h3>Dump a thought</h3>
+  <textarea id="tin" placeholder="Anything on your mind – half ideas, questions, hunches…"></textarea>
+  <div class="row" style="margin-top:8px"><input id="tg" placeholder="tag (e.g. distillation)" style="max-width:220px"><button class="btn p" id="addT">Add thought</button><span class="mu">Ctrl+Enter also works</span></div></div>
+ <div class="card"><div class="row"><h3 style="margin:0;flex:1">Your thoughts <span class="mu" id="tc"></span></h3>
+  <select id="tf" style="width:auto"><option value="">All tags</option></select><button class="btn s" id="selAll">Select all</button>
+  <button class="btn p" id="proc">Make research-ready ✨</button></div>
+  <div id="tl"></div></div>
+ <div id="notes"></div>
+</section>
+
+<section id="papers" class="hide">
+ <div class="card"><h3>Popular paper search</h3>
+  <div class="row"><input id="q" placeholder="e.g. transformer attention, CRISPR off-target…">
+  <select id="yr" style="width:auto"><option value="">Any year</option><option value="5">Last 5 years</option><option value="10">Last 10 years</option></select>
+  <select id="src" style="width:auto"><option value="cited">Most cited</option><option value="new">Newest</option><option value="arxiv">arXiv latest</option></select><button class="btn p" id="go">Search</button></div>
+  <p class="mu">Results are ranked by citation count (OpenAlex, free). Each result also links to Google Scholar.</p>
+  <div class="row"><a id="gs" target="_blank" rel="noopener" class="btn s hide">Open this search in Google Scholar ↗</a></div></div>
+ <div id="res"></div>
+ <div class="card"><div class="row"><h3 style="margin:0;flex:1">Reading list</h3><button class="btn s" id="bib">Export BibTeX</button></div><div id="rl"></div></div>
+</section>
+
+<section id="subj" class="hide">
+ <div class="card stat"><div><b id="s1">0</b><span class="mu">subjects completed</span></div><div><b id="s2">0</b><span class="mu">in progress</span></div><div><b id="s3">0%</b><span class="mu">overall topics done</span></div></div>
+ <div class="card"><h3>Add subject</h3><div class="row"><input id="sn" placeholder="Subject name"><button class="btn p" id="addS">Add</button></div></div>
+ <div id="sl"></div>
+</section>
+
+<section id="fc" class="hide">
+ <div class="card"><h3>Fact check</h3>
+  <p class="mu">Quick check asks your own free AI model. It has no web access, so it is reliable for settled facts (model sizes, well-known papers) but not for recent releases, and it can sound sure while being wrong. For anything that matters, confirm in Google Scholar or the paper itself.</p>
+  <textarea id="fq" style="min-height:80px" placeholder="Paste a claim, e.g. “Phi-3-mini has 3.8B parameters”"></textarea>
+  <div class="row" style="margin-top:8px"><button class="btn p" id="fgo">Quick check (AI)</button><button class="btn" id="fgs">Search Google Scholar ↗</button></div>
+  <div id="fout"></div></div>
+</section>
+
+<section id="exp" class="hide">
+ <div class="card"><h3>Log an experiment</h3>
+  <div class="row"><input id="e1" placeholder="Title"><input id="e2" placeholder="Model (e.g. Qwen2.5-1.5B)"><input id="e3" placeholder="Dataset"></div><br>
+  <textarea id="e4" style="min-height:70px" placeholder="Setup / hyperparameters"></textarea><br><br>
+  <textarea id="e5" style="min-height:70px" placeholder="Result"></textarea><br><br>
+  <textarea id="e6" style="min-height:60px" placeholder="Next to try"></textarea><br><br>
+  <button class="btn p" id="addE">Add experiment</button></div>
+ <div id="el"></div>
+</section>
+
+<section id="set" class="hide">
+ <div class="card"><h3>AI settings</h3>
+  <p class="mu">Only providers with a free tier are included, and the URLs are locked so the app can’t call a paid service. Keys are remembered per provider and stay in this browser only.</p>
+  <label class="mu">Provider</label><select id="cp"></select><br><br>
+  <label class="mu">Base URL</label><input id="cb" placeholder="https://…/v1"><br><br>
+  <label class="mu">Model (type any, or fetch the list)</label>
+  <div class="row"><input id="cm" list="ml" placeholder="model name"><datalist id="ml"></datalist><button class="btn" id="fm">Fetch models</button></div><br>
+  <label class="mu">API key</label><input id="ck" type="password" placeholder="paste key (not needed for Ollama)"><br><br>
+  <div class="row"><button class="btn p" id="sv">Save</button><button class="btn" id="tst">Test connection</button><span class="mu" id="svm"></span></div>
+  <p class="mu">Never add a card or turn on billing for these accounts. Free keys: Groq → console.groq.com · Google Gemini → aistudio.google.com · OpenRouter → openrouter.ai (use models ending in “:free”) · Cerebras → cloud.cerebras.ai · Mistral → console.mistral.ai</p></div>
+ <div class="card"><h3>Research context</h3>
+  <p class="mu">Added to every Brain Dump request so the AI tailors its output to your project.</p>
+  <textarea id="cx" style="min-height:80px" placeholder="e.g. 4th-year project on small language models (&lt;3B params): distillation, quantization, on-device use. Focus: …"></textarea>
+  <p class="mu">Saved with the Save button above.</p></div>
+ <div class="card"><h3>Backup</h3><button class="btn" id="ex">Export data</button> <button class="btn" id="im">Import data</button></div>
+</section>
+</main>
+<footer class="foot"><span class="lf"><span>© <span id="yr0">2026</span> Om Parhad</span><a class="foss" href="#" onclick="return false" title="Free and open-source software"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><b>FOSS</b> Free &amp; open source</a></span><div class="soc"><a href="https://www.linkedin.com/in/omparhad" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a><a href="#" aria-label="GitHub" onclick="return false"><svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a><a href="#" aria-label="X" onclick="return false"><svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg></a><a href="#" aria-label="Instagram" onclick="return false"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const def={exps:[],thoughts:[],notes:[],saved:[],subjects:[],cfg:{base:'https://api.groq.com/openai/v1',model:'llama-3.3-70b-versatile',key:''}};
+let S;try{S=Object.assign({},def,JSON.parse(localStorage.getItem('ra')||'{}'))}catch(e){S=structuredClone(def)}
+const save=()=>{try{localStorage.setItem('ra',JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let sel=new Set();
+
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+ ['dump','papers','subj','fc','exp','set'].forEach(t=>$(t).classList.toggle('hide',t!==b.dataset.t));});
+
+/* ---------- Brain dump ---------- */
+function vis(){const f=$('tf').value;return S.thoughts.filter(t=>!f||t.tag===f)}
+function renderThoughts(){
+ const f=$('tf').value,tags=[...new Set(S.thoughts.map(t=>t.tag).filter(Boolean))];
+ $('tf').innerHTML='<option value="">All tags</option>'+tags.map(t=>`<option ${t===f?'selected':''}>${esc(t)}</option>`).join('');
+ const v=vis();$('tc').textContent='('+v.length+')';
+ $('tl').innerHTML=v.length?v.map(t=>`<div class="th"><input type="checkbox" data-id="${t.id}" ${sel.has(t.id)?'checked':''} style="width:auto"><p>${esc(t.text)}<br><span class="mu">${t.tag?'#'+esc(t.tag)+' · ':''}${new Date(t.at).toLocaleString()}</span></p><button class="btn s" data-fc="${t.id}">Fact-check</button><button class="btn s" data-del="${t.id}">✕</button></div>`).join(''):'<p class="mu">Nothing here yet. Dump a thought above.</p>';
+ $('notes').innerHTML=S.notes.map(n=>`<div class="card"><div class="row"><h3 style="margin:0;flex:1">Research note · ${new Date(n.at).toLocaleDateString()}</h3><button class="btn s" data-fcn="${n.id}">Fact-check</button><button class="btn s" data-copy="${n.id}">Copy</button><button class="btn s" data-dn="${n.id}">✕</button></div><div class="out">${esc(plain(n.text))}</div></div>`).join('');
+}
+$('tf').onchange=renderThoughts;
+function addThought(){const v=$('tin').value.trim();if(!v)return;S.thoughts.unshift({id:uid(),text:v,tag:$('tg').value.trim().toLowerCase(),at:Date.now()});$('tin').value='';save();renderThoughts();}
+$('addT').onclick=addThought;
+$('tin').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))addThought()};
+$('selAll').onclick=()=>{const v=vis();sel=v.length&&v.every(t=>sel.has(t.id))?new Set():new Set(v.map(t=>t.id));renderThoughts()};
+$('tl').onclick=e=>{const d=e.target.dataset;
+ if(d.fc){toFC(S.thoughts.find(t=>t.id===d.fc).text);return}
+ if(d.del){S.thoughts=S.thoughts.filter(t=>t.id!==d.del);sel.delete(d.del);save();renderThoughts()}
+ else if(e.target.type==='checkbox'){e.target.checked?sel.add(d.id):sel.delete(d.id)}};
+$('notes').onclick=e=>{const d=e.target.dataset;
+ if(d.fcn){toFC(plain(S.notes.find(n=>n.id===d.fcn).text));return}
+ if(d.dn){S.notes=S.notes.filter(n=>n.id!==d.dn);save();renderThoughts()}
+ if(d.copy){navigator.clipboard.writeText(plain(S.notes.find(n=>n.id===d.copy).text))}};
+
+const FCSYS="You are a careful fact-checker. Judge the claim using only what you reliably know. Reply in plain text only, no markdown. Use exactly this layout:\nVerdict: True, Mostly true, Misleading, False, or Can't verify\nWhy: 2 to 4 sentences\nConfidence: low, medium, or high\nHow to verify: where to look\nIf the claim is about events or releases you may not know about, answer Can't verify. Never invent citations, numbers, or sources.";
+function toFC(t){$('fq').value=t.slice(0,2000);document.querySelector('nav [data-t="fc"]').click();$('fq').focus()}
+const plain=t=>t.replace(/```[a-z]*\n?/gi,'').replace(/^#{1,6}\s*/gm,'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/__(.+?)__/g,'$1').replace(/(^|\s)\*(\S[^*\n]*?)\*(?=\s|$|[.,;:])/g,'$1$2').replace(/^\s*[\*•]\s+/gm,'- ').replace(/`([^`]+)`/g,'$1').replace(/^\s*[-*_]{3,}\s*$/gm,'').replace(/\[([^\]]+)\]\(([^)]+)\)/g,'$1 ($2)').replace(/\n{3,}/g,'\n\n').trim();
+async function ai(sys,user){
+ const c=S.cfg;const local=/localhost|127\.0\.0\.1/.test(c.base);
+ if(!c.base||!c.model)throw new Error('Set a provider and model in ⚙ settings first.');
+ if(!Object.values(PRE).some(v=>v[1]===c.base))throw new Error('Only the built-in free providers are allowed. Pick one in ⚙ settings.');
+ if(c.p==='openrouter'&&!/:free$/.test(c.model))throw new Error('OpenRouter is limited to free models: the model name must end in :free.');
+ if(!c.key&&!local)throw new Error('Add your API key in ⚙ settings first.');
+ const h={'Content-Type':'application/json'};if(c.key)h.Authorization='Bearer '+c.key;
+ const r=await fetch(c.base.replace(/\/$/,'')+'/chat/completions',{method:'POST',headers:h,
+  body:JSON.stringify({model:c.model,messages:[{role:'system',content:sys},{role:'user',content:user}]})});
+ if(!r.ok)throw new Error('API error '+r.status+': '+(await r.text()).slice(0,200));
+ const j=await r.json();return j.choices[0].message.content;
+}
+$('proc').onclick=async()=>{
+ const items=S.thoughts.filter(t=>sel.has(t.id));
+ if(!items.length){alert('Select at least one thought.');return}
+ const b=$('proc');b.disabled=true;b.textContent='Thinking…';
+ try{
+  const text=await ai((S.cfg.ctx?'Research context (tailor everything to this): '+S.cfg.ctx+'\n\n':'')+'You are a research assistant. The user gives raw, messy thoughts. Turn them into a research-ready brief in plain text with these sections: 1) Cleaned-up core idea, 2) Precise research questions, 3) Testable hypotheses, 4) Key concepts and terms, 5) Search keywords and Google Scholar queries, 6) Suggested methods or data sources, 7) Next 3 steps. Be concise and concrete. Flag any gaps or weak assumptions honestly. Write in plain text only: no markdown, so no #, *, **, backticks, tables, or horizontal rules. Use simple numbered headings like "1. Core idea" followed by short plain sentences, and use a hyphen at the start of a line for lists.',
+   items.map((t,i)=>(i+1)+'. '+t.text).join('\n\n'));
+  S.notes.unshift({id:uid(),text:plain(text),at:Date.now()});save();renderThoughts();
+ }catch(e){alert(e.message)}
+ b.disabled=false;b.textContent='Make research-ready ✨';
+};
+
+/* ---------- Papers ---------- */
+function renderSaved(){$('rl').innerHTML=S.saved.length?S.saved.map(p=>`<div class="th" style="flex-wrap:wrap"><p><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a><br><span class="mu">${esc(p.meta)}</span></p><select data-st="${p.id}" style="width:auto">${['to read','reading','done'].map(o=>`<option ${(p.status||'to read')===o?'selected':''}>${o}</option>`).join('')}</select><button class="btn s" data-rm="${p.id}">✕</button><textarea data-nt="${p.id}" placeholder="Notes on this paper…" style="min-height:50px;flex-basis:100%">${esc(p.note||'')}</textarea></div>`).join(''):'<p class="mu">Save papers from the results to build your list.</p>'}
+let last=[];
+async function search(){
+ const q=$('q').value.trim();if(!q)return;
+ $('gs').href='https://scholar.google.com/scholar?q='+encodeURIComponent(q);$('gs').classList.remove('hide');
+ $('res').innerHTML='<div class="card mu">Searching…</div>';
+ const src=$('src').value,y=$('yr').value;
+ try{
+  if(src==='arxiv'){
+   const r=await fetch('https://export.arxiv.org/api/query?search_query=all:'+encodeURIComponent(q)+'&sortBy=submittedDate&sortOrder=descending&max_results=20');
+   const x=new DOMParser().parseFromString(await r.text(),'text/xml');
+   last=[...x.querySelectorAll('entry')].map(e=>{const g=t=>(e.querySelector(t)?.textContent||'').trim().replace(/\s+/g,' ');
+    const au=[...e.querySelectorAll('author name')].map(n=>n.textContent).slice(0,10),id=g('id'),d=g('published').slice(0,10);
+    return{id,title:g('title'),url:id,au,yr:d.slice(0,4),ven:'arXiv',meta:[au.slice(0,3).join(', ')+(au.length>3?' et al.':''),d,'arXiv'].join(' · ')}});
+  }else{
+   const f=y?'&filter=from_publication_date:'+(new Date().getFullYear()-y)+'-01-01':'';
+   const r=await fetch('https://api.openalex.org/works?search='+encodeURIComponent(q)+f+'&sort='+(src==='new'?'publication_date:desc':'cited_by_count:desc')+'&per-page=20');
+   const j=await r.json();
+   last=j.results.map(w=>{const au=(w.authorships||[]).map(a=>a.author.display_name).slice(0,10),ven=w.primary_location?.source?.display_name||'';
+    return{id:w.id,title:w.title||'Untitled',url:w.doi||w.primary_location?.landing_page_url||w.id,au,yr:w.publication_year,ven,
+    meta:[au.slice(0,3).join(', ')+((w.authorships||[]).length>3?' et al.':''),w.publication_year,ven,w.cited_by_count+' citations'].filter(Boolean).join(' · ')}});
+  }
+  $('res').innerHTML='<div class="card">'+(last.length?last.map((p,i)=>`<div class="th"><p><a href="${esc(p.url)}" target="_blank" rel="noopener"><b>${esc(p.title)}</b></a><br><span class="mu">${esc(p.meta)}</span></p><button class="btn s" data-sv="${i}">Save</button><a class="btn s" target="_blank" rel="noopener" href="https://scholar.google.com/scholar?q=${encodeURIComponent(p.title)}">Scholar ↗</a></div>`).join(''):'<p class="mu">No results.</p>')+'</div>';
+ }catch(e){$('res').innerHTML='<div class="card">Search failed: '+esc(e.message)+'. Check your connection or try another source.</div>'}
+}
+$('go').onclick=search;$('q').onkeydown=e=>{if(e.key==='Enter')search()};
+$('res').onclick=e=>{const i=e.target.dataset.sv;if(i==null)return;const p=last[i];
+ if(!S.saved.some(x=>x.id===p.id)){S.saved.unshift(p);save();renderSaved()}e.target.textContent='Saved ✓'};
+$('rl').onclick=e=>{const id=e.target.dataset.rm;if(id){S.saved=S.saved.filter(p=>p.id!==id);save();renderSaved()}};
+$('rl').onchange=e=>{const d=e.target.dataset,p=S.saved.find(x=>x.id===(d.st||d.nt));if(!p)return;if(d.st)p.status=e.target.value;if(d.nt)p.note=e.target.value;save()};
+$('bib').onclick=()=>{if(!S.saved.length)return;
+ const key=p=>(((p.au&&p.au[0]||'x').split(' ').pop()+(p.yr||'')+(p.title.split(' ')[0]||'')).replace(/\W/g,'')).toLowerCase();
+ const t=S.saved.map(p=>`@article{${key(p)},\n  title={${p.title}},\n  author={${(p.au||[]).join(' and ')}},\n  year={${p.yr||''}},\n  journal={${p.ven||''}},\n  url={${p.url}}\n}`).join('\n\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='references.bib';a.click()};
+
+/* ---------- Subjects ---------- */
+const pct=s=>s.topics.length?Math.round(s.topics.filter(t=>t.d).length/s.topics.length*100):0;
+function renderSubjects(){
+ const done=S.subjects.filter(s=>s.topics.length&&pct(s)===100).length;
+ const all=S.subjects.flatMap(s=>s.topics),dn=all.filter(t=>t.d).length;
+ $('s1').textContent=done+'/'+S.subjects.length;
+ $('s2').textContent=S.subjects.filter(s=>pct(s)>0&&pct(s)<100).length;
+ $('s3').textContent=(all.length?Math.round(dn/all.length*100):0)+'%';
+ $('sl').innerHTML=S.subjects.map(s=>{const p=pct(s);return `<div class="card ${p===100?'done':''}"><div class="row"><h3 style="margin:0;flex:1">${esc(s.name)} <span class="mu">${p}%${p===100?' ✓ completed':''}</span></h3><button class="btn s" data-ds="${s.id}">Delete</button></div>
+ <div class="bar"><i style="width:${p}%"></i></div>
+ ${s.topics.map(t=>`<div class="tp ${t.d?'d':''}"><input type="checkbox" data-s="${s.id}" data-t="${t.id}" ${t.d?'checked':''}><span style="flex:1">${esc(t.n)}</span><button class="btn s" data-dt="${s.id}|${t.id}">✕</button></div>`).join('')}
+ <div class="row" style="margin-top:8px"><input data-ai="${s.id}" placeholder="Add topic / chapter / unit and press Enter"></div></div>`}).join('')||'<p class="mu">No subjects yet.</p>';
+}
+$('addS').onclick=()=>{const n=$('sn').value.trim();if(!n)return;S.subjects.push({id:uid(),name:n,topics:[]});$('sn').value='';save();renderSubjects()};
+$('sn').onkeydown=e=>{if(e.key==='Enter')$('addS').click()};
+$('sl').onchange=e=>{const d=e.target.dataset;if(d.s){const t=S.subjects.find(s=>s.id===d.s).topics.find(t=>t.id===d.t);t.d=e.target.checked;save();renderSubjects()}};
+$('sl').onclick=e=>{const d=e.target.dataset;
+ if(d.ds&&confirm('Delete this subject?')){S.subjects=S.subjects.filter(s=>s.id!==d.ds);save();renderSubjects()}
+ if(d.dt){const[a,b]=d.dt.split('|');const s=S.subjects.find(s=>s.id===a);s.topics=s.topics.filter(t=>t.id!==b);save();renderSubjects()}};
+$('sl').onkeydown=e=>{const id=e.target.dataset.ai;if(id&&e.key==='Enter'&&e.target.value.trim()){S.subjects.find(s=>s.id===id).topics.push({id:uid(),n:e.target.value.trim(),d:false});save();renderSubjects();const el=document.querySelector(`[data-ai="${id}"]`);el&&el.focus()}};
+
+/* ---------- Settings ---------- */
+const PRE={groq:['Groq','https://api.groq.com/openai/v1','llama-3.3-70b-versatile'],
+ gemini:['Google Gemini','https://generativelanguage.googleapis.com/v1beta/openai','gemini-2.0-flash'],
+ openrouter:['OpenRouter','https://openrouter.ai/api/v1','meta-llama/llama-3.3-70b-instruct:free'],
+ cerebras:['Cerebras','https://api.cerebras.ai/v1','llama-3.3-70b'],
+ mistral:['Mistral','https://api.mistral.ai/v1','mistral-small-latest'],
+ ollama:['Ollama (local, no key)','http://localhost:11434/v1','llama3.2']};
+S.cfg.keys=S.cfg.keys||{};if(!PRE[S.cfg.p]){S.cfg.p='groq';S.cfg.base=PRE.groq[1];S.cfg.model=PRE.groq[2];S.cfg.key=S.cfg.keys.groq||''}
+$('cp').innerHTML=Object.entries(PRE).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+const fill=()=>{$('cp').value=S.cfg.p;$('cb').value=S.cfg.base;$('cm').value=S.cfg.model;$('ck').value=S.cfg.keys[S.cfg.p]||S.cfg.key||'';$('cx').value=S.cfg.ctx||''};
+const grab=()=>{S.cfg.base=PRE[S.cfg.p][1];S.cfg.model=$('cm').value.trim();S.cfg.key=$('ck').value.trim();S.cfg.keys[S.cfg.p]=S.cfg.key;S.cfg.ctx=$('cx').value.trim()};
+$('cb').readOnly=true;fill();
+$('cp').onchange=()=>{grab();const p=$('cp').value;S.cfg.p=p;if(p!=='custom'){S.cfg.base=PRE[p][1];S.cfg.model=PRE[p][2]}else{S.cfg.base='';S.cfg.model=''}
+ S.cfg.key=S.cfg.keys[p]||'';$('ml').innerHTML='';fill();$('svm').textContent='';save()};
+$('sv').onclick=()=>{grab();save();$('svm').textContent='Saved ✓'};
+$('fm').onclick=async()=>{grab();$('svm').textContent='Fetching…';
+ try{const h={};if(S.cfg.key)h.Authorization='Bearer '+S.cfg.key;
+  const r=await fetch(S.cfg.base.replace(/\/$/,'')+'/models',{headers:h});if(!r.ok)throw new Error('HTTP '+r.status);
+  const j=await r.json();const ids=(j.data||j.models||[]).map(m=>m.id||m.name).filter(Boolean).filter(i=>S.cfg.p!=='openrouter'||/:free$/.test(i));
+  $('ml').innerHTML=ids.map(i=>`<option value="${esc(i)}">`).join('');$('svm').textContent=ids.length+' models loaded – click the model box to pick';
+ }catch(e){$('svm').textContent='Could not fetch models ('+e.message+'). You can still type a model name.'}};
+$('tst').onclick=async()=>{grab();save();$('svm').textContent='Testing…';
+ try{const t=await ai('Reply with the single word OK.','ping');$('svm').textContent='Works ✓ – model replied: '+t.slice(0,40)}catch(e){$('svm').textContent='Failed: '+e.message}};
+$('ex').onclick=()=>{const a=document.createElement('a');const d=Object.assign({},S,{cfg:undefined});a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='ra-backup.json';a.click()};
+$('im').onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{const d=JSON.parse(await i.files[0].text());S=Object.assign(S,d,{cfg:S.cfg});save();renderThoughts();renderSaved();renderSubjects();renderExps()}catch(e){alert('Invalid file')}};i.click()};
+
+$('fgo').onclick=async()=>{const q=$('fq').value.trim();if(!q)return;
+ const b=$('fgo');b.disabled=true;b.textContent='Checking…';$('fout').innerHTML='';
+ try{const t=await ai(FCSYS,q);$('fout').innerHTML='<div class="out">'+esc(plain(t))+'</div><p class="mu">First-pass check from a model with no web access. Verify anything important.</p>'}
+ catch(e){$('fout').innerHTML='<p class="mu">'+esc(e.message)+'</p>'}
+ b.disabled=false;b.textContent='Quick check (AI)'};
+$('fgs').onclick=()=>{const q=$('fq').value.trim();if(q)window.open('https://scholar.google.com/scholar?q='+encodeURIComponent(q.slice(0,300)),'_blank')};
+$('fq').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))$('fgo').click()};
+
+/* ---------- Experiments ---------- */
+function renderExps(){$('el').innerHTML=S.exps.map(x=>`<div class="card"><div class="row"><h3 style="margin:0;flex:1">${esc(x.t)} <span class="mu">${new Date(x.at).toLocaleDateString()}</span></h3><button class="btn s" data-de="${x.id}">✕</button></div><p class="mu">${esc(x.m)}${x.d?' · '+esc(x.d):''}</p><p><b>Setup:</b> ${esc(x.s)}</p><p><b>Result:</b> ${esc(x.r)}</p><p><b>Next:</b> ${esc(x.n)}</p></div>`).join('')}
+$('addE').onclick=()=>{const g=i=>$(i).value.trim();if(!g('e1'))return;
+ S.exps.unshift({id:uid(),at:Date.now(),t:g('e1'),m:g('e2'),d:g('e3'),s:g('e4'),r:g('e5'),n:g('e6')});
+ ['e1','e2','e3','e4','e5','e6'].forEach(i=>$(i).value='');save();renderExps()};
+$('el').onclick=e=>{const id=e.target.dataset.de;if(id&&confirm('Delete this experiment?')){S.exps=S.exps.filter(x=>x.id!==id);save();renderExps()}};
+
+$('yr0').textContent=new Date().getFullYear();
+renderThoughts();renderSaved();renderSubjects();renderExps();
+</script></body></html>
