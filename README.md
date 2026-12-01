@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="logo.svg" width="160" alt="RA Research Assistant Logo" />
+</p>
+
 # RA – Research Assistant
 
 A minimal, free, open-source research dashboard that runs entirely in your browser. Dump your raw thoughts, turn them into research-ready briefs with a free AI model, find papers, log experiments, and track your progress, all in one file with no backend, no account, and no cost.
